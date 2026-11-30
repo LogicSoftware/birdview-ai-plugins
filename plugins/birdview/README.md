@@ -16,8 +16,8 @@ The plugin contains no code that runs on your machine and no credentials.
 
 ## Install
 
-- **claude.ai and Cowork**: **Customize > Connectors > Browse**, search for **Birdview PSA** and
-  install it from the Claude directory. To install from this repository instead, use
+- **claude.ai and Cowork**: install [Birdview PSA from the Claude directory](https://claude.ai/directory/birdview-psa)
+  (**Customize > Connectors > Browse**, search for **Birdview PSA**). To install from this repository instead, use
   **Customize > Plugins > Add > Add marketplace** and enter `LogicSoftware/birdview-ai-plugins`.
 - **Claude Code**: `/plugin install birdview --marketplace LogicSoftware/birdview-ai-plugins`
 - **Codex and the ChatGPT desktop app**:

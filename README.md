@@ -25,8 +25,8 @@ itself contains no credentials.
 
 ## Claude (claude.ai and Cowork)
 
-1. **Install from the directory.** Open **Customize > Connectors > Browse**, search for
-   **Birdview PSA** and install it. The plugin with the Birdview skill is in the same listing.
+1. **Install from the directory.** Open [Birdview PSA in the Claude directory](https://claude.ai/directory/birdview-psa)
+   (or **Customize > Connectors > Browse** and search for **Birdview PSA**) and install it. The plugin with the Birdview skill is in the same listing.
 2. **Connect Birdview.** Select **Connect**, enter your account name and sign in.
 
 To install the plugin from this repository instead (for example before a new version reaches the
