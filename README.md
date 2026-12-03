@@ -25,10 +25,13 @@ itself contains no credentials.
 
 ## Claude (claude.ai and Cowork)
 
-1. **Install the plugin.** Open **Customize > Plugins > Add > Add marketplace**, enter
-   `LogicSoftware/birdview-ai-plugins`, then install **Birdview PSA**.
-2. **Connect Birdview.** On the plugin's **Connectors** tab, select **Connect**, enter your account
-   name and sign in.
+1. **Install from the directory.** Open [Birdview PSA in the Claude directory](https://claude.ai/directory/birdview-psa)
+   (or **Customize > Connectors > Browse** and search for **Birdview PSA**) and install it. The plugin with the Birdview skill is in the same listing.
+2. **Connect Birdview.** Select **Connect**, enter your account name and sign in.
+
+To install the plugin from this repository instead (for example before a new version reaches the
+directory), open **Customize > Plugins > Add > Add marketplace** and enter
+`LogicSoftware/birdview-ai-plugins`.
 
 The plugin bundles the Birdview connector and a skill that tells Claude how to use it: paging,
 confirming changes, dry-running bulk edits and reporting unsupported operations.
