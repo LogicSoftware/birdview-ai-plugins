@@ -38,6 +38,7 @@
         "composerIcon": "./icon.png"
       },
       "review": {
+        "demo_recording_url": "https://youtu.be/4dMT7XKVGvc",
         "test_cases": {
           "positive": [
             {
