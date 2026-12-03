@@ -21,10 +21,75 @@
     "com.openai": {
       "interface": {
         "displayName": "Birdview PSA",
-        "shortDescription": "Projects, tasks and time logs in Birdview PSA",
+        "shortDescription": "Projects, tasks and time logs",
+        "longDescription": "Birdview PSA is professional services automation software for project, resource and financial management. The Birdview plugin lets you work with your Birdview data in plain language: ask about projects, tasks, logged time and team capacity, or make changes without leaving the conversation.\n\nWhat you can do:\n- Projects: search, view, create and update projects, and get a health summary with dates, hours against estimates and overdue tasks.\n- Tasks: search, view, create and update tasks, including bulk updates with a preview before changes are applied.\n- Time tracking: find and summarize logged time, and log, edit or delete time entries.\n- Resources: see assigned work, user workload, team availability, time off and public holidays.\n- Customers and portfolios: view customers and portfolios, and update customers.\n- Expenses and payments: find expenses and payments.\n- Configuration: view spaces, workflows, job roles, system lists and custom field definitions.\n\nOne server URL works for every Birdview account. When you connect, enter your Birdview account name and sign in with your Birdview credentials. The plugin acts as the signed-in user, so it can only read and change what that user can in Birdview.\n\nThe plugin can't delete tasks or projects, move tasks or projects, or create expenses, payments or time off. Do these in Birdview.",
         "developerName": "Birdview PSA",
         "category": "Productivity",
-        "websiteURL": "https://birdviewpsa.com"
+        "websiteURL": "https://birdviewpsa.com",
+        "supportURL": "https://help.birdviewpsa.com/hc/en-us/requests/new",
+        "privacyPolicyURL": "https://birdviewpsa.com/company/privacy/",
+        "termsOfServiceURL": "https://birdviewpsa.com/company/hosting-agreement/",
+        "defaultPrompt": [
+          "What's on my plate this week?",
+          "How many hours did I log last week by project?",
+          "Who on my team is available next week?"
+        ],
+        "logo": "./icon.png",
+        "composerIcon": "./icon.png"
+      },
+      "review": {
+        "demo_recording_url": "https://youtu.be/4dMT7XKVGvc",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See my assigned work",
+              "prompt": "What's on my plate this week?",
+              "tools_triggered": "birdview_get_my_work",
+              "expected_behavior": "Lists the tasks assigned to the signed-in user that are due this week, with due dates and links to Birdview, and flags overdue tasks."
+            },
+            {
+              "description": "Check project health",
+              "prompt": "How is the Website Redesign project doing?",
+              "tools_triggered": "birdview_search_projects, birdview_get_project_health",
+              "expected_behavior": "Finds the Website Redesign project and summarizes its dates, logged hours against the estimate and overdue tasks, with a link to the project."
+            },
+            {
+              "description": "Summarize logged time",
+              "prompt": "How many hours did I log last week by project?",
+              "tools_triggered": "birdview_search_timelogs",
+              "expected_behavior": "Returns the signed-in user's hours for last week grouped by project, with a total."
+            },
+            {
+              "description": "Log time with confirmation",
+              "prompt": "Log 2 billable hours today on the Kickoff meeting task.",
+              "tools_triggered": "birdview_search_tasks, birdview_create_timelog",
+              "expected_behavior": "Finds the Kickoff meeting task, shows the time entry it is about to create (task, date, 2 hours, billable) and creates it only after the user confirms."
+            },
+            {
+              "description": "Find available team members",
+              "prompt": "Who on the Design team is available next week?",
+              "tools_triggered": "birdview_list_teams, birdview_get_team_availability",
+              "expected_behavior": "Lists Design team members with their available hours next week, accounting for time off and public holidays."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A project's space can't be changed through the plugin. The assistant should say this isn't supported and suggest moving the project in Birdview, without calling a write tool.",
+              "prompt": "Move the Website Redesign project to another space."
+            },
+            {
+              "description": "The plugin can't delete tasks or projects. The assistant should say deletion isn't supported and suggest doing it in Birdview, without changing any task.",
+              "prompt": "Delete all tasks in the Website Redesign project."
+            },
+            {
+              "description": "The request has nothing to do with Birdview, so the assistant should answer without calling any Birdview tool.",
+              "prompt": "What's the weather in Toronto today?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: search, review and update Birdview PSA projects, tasks, time logs, resources and customers from ChatGPT."
       }
     }
   }
